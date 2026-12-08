@@ -1,0 +1,333 @@
+{
+  "dataset": {
+    "total_subscribers": 7043,
+    "train_subscribers": 5634,
+    "test_subscribers": 1409,
+    "observed_churn_events": 1869,
+    "right_censored_active": 5174,
+    "event_rate": 0.2654,
+    "median_observed_tenure_months": 29.0
+  },
+  "eda_logrank": {
+    "contract": {
+      "group_column": "Contract",
+      "logrank_test_statistic": 2352.87,
+      "p_value": 0.0,
+      "p_value_formatted": "< 1e-10",
+      "statistically_significant_alpha_0_05": true,
+      "cohorts": {
+        "Month-to-month": {
+          "n_customers": 3875,
+          "n_events": 1655,
+          "churn_rate": 0.4271,
+          "median_survival_months": 35.0,
+          "survival_at_12m": 0.7031,
+          "survival_at_24m": 0.5859,
+          "survival_at_36m": 0.4911
+        },
+        "One year": {
+          "n_customers": 1473,
+          "n_events": 166,
+          "churn_rate": 0.1127,
+          "median_survival_months": null,
+          "survival_at_12m": 0.9908,
+          "survival_at_24m": 0.9783,
+          "survival_at_36m": 0.9593
+        },
+        "Two year": {
+          "n_customers": 1695,
+          "n_events": 48,
+          "churn_rate": 0.0283,
+          "median_survival_months": null,
+          "survival_at_12m": 1.0,
+          "survival_at_24m": 1.0,
+          "survival_at_36m": 0.9987
+        }
+      }
+    },
+    "payment_method": {
+      "group_column": "PaymentMethod",
+      "logrank_test_statistic": 865.24,
+      "p_value": 3.066529222949659e-187,
+      "p_value_formatted": "< 1e-10",
+      "statistically_significant_alpha_0_05": true,
+      "cohorts": {
+        "Bank transfer (automatic)": {
+          "n_customers": 1544,
+          "n_events": 258,
+          "churn_rate": 0.1671,
+          "median_survival_months": null,
+          "survival_at_12m": 0.9311,
+          "survival_at_24m": 0.9022,
+          "survival_at_36m": 0.8781
+        },
+        "Credit card (automatic)": {
+          "n_customers": 1522,
+          "n_events": 232,
+          "churn_rate": 0.1524,
+          "median_survival_months": null,
+          "survival_at_12m": 0.9448,
+          "survival_at_24m": 0.9128,
+          "survival_at_36m": 0.8871
+        },
+        "Electronic check": {
+          "n_customers": 2365,
+          "n_events": 1071,
+          "churn_rate": 0.4529,
+          "median_survival_months": 47.0,
+          "survival_at_12m": 0.727,
+          "survival_at_24m": 0.6241,
+          "survival_at_36m": 0.5531
+        },
+        "Mailed check": {
+          "n_customers": 1612,
+          "n_events": 308,
+          "churn_rate": 0.1911,
+          "median_survival_months": null,
+          "survival_at_12m": 0.8281,
+          "survival_at_24m": 0.7965,
+          "survival_at_36m": 0.7688
+        }
+      }
+    },
+    "internet_service": {
+      "group_column": "InternetService",
+      "logrank_test_statistic": 520.12,
+      "p_value": 1.1408931448715698e-113,
+      "p_value_formatted": "< 1e-10",
+      "statistically_significant_alpha_0_05": true,
+      "cohorts": {
+        "DSL": {
+          "n_customers": 2421,
+          "n_events": 459,
+          "churn_rate": 0.1896,
+          "median_survival_months": null,
+          "survival_at_12m": 0.8681,
+          "survival_at_24m": 0.8311,
+          "survival_at_36m": 0.8147
+        },
+        "Fiber optic": {
+          "n_customers": 3096,
+          "n_events": 1297,
+          "churn_rate": 0.4189,
+          "median_survival_months": 65.0,
+          "survival_at_12m": 0.7842,
+          "survival_at_24m": 0.7017,
+          "survival_at_36m": 0.6363
+        },
+        "No": {
+          "n_customers": 1526,
+          "n_events": 113,
+          "churn_rate": 0.074,
+          "median_survival_months": null,
+          "survival_at_12m": 0.9352,
+          "survival_at_24m": 0.9263,
+          "survival_at_36m": 0.9198
+        }
+      }
+    }
+  },
+  "evaluation": {
+    "best_model_by_test_c_index": "weibull_aft",
+    "eval_horizon_months": [
+      1.0,
+      60.0
+    ],
+    "models": {
+      "coxph": {
+        "name": "Cox Proportional Hazards",
+        "test_c_index": 0.8475,
+        "cv_5fold_c_index_mean": 0.8598,
+        "cv_5fold_c_index_std": 0.0032,
+        "integrated_brier_score": 0.0948
+      },
+      "weibull_aft": {
+        "name": "Weibull AFT",
+        "test_c_index": 0.8484,
+        "cv_5fold_c_index_mean": 0.8608,
+        "cv_5fold_c_index_std": 0.0031,
+        "integrated_brier_score": 0.0922
+      },
+      "gbsa": {
+        "name": "Gradient Boosted Survival",
+        "test_c_index": 0.8449,
+        "cv_5fold_c_index_mean": 0.8529,
+        "cv_5fold_c_index_std": 0.0039,
+        "integrated_brier_score": 0.1034
+      }
+    },
+    "cox_top_hazard_ratios": [
+      {
+        "feature": "Contract_Two year",
+        "label": "Contract: Two year",
+        "hazard_ratio": 0.2876,
+        "ci_lower_95": 0.2506,
+        "ci_upper_95": 0.3301,
+        "p_value": 2.389230919224197e-70
+      },
+      {
+        "feature": "Contract_One year",
+        "label": "Contract: One year",
+        "hazard_ratio": 0.4216,
+        "ci_lower_95": 0.3725,
+        "ci_upper_95": 0.4771,
+        "p_value": 1.2239690029078676e-42
+      },
+      {
+        "feature": "InternetService_No",
+        "label": "InternetService: No",
+        "hazard_ratio": 0.5117,
+        "ci_lower_95": 0.4396,
+        "ci_upper_95": 0.5957,
+        "p_value": 5.4551994466137954e-18
+      },
+      {
+        "feature": "PaymentMethod_Electronic check",
+        "label": "PaymentMethod: Electronic check",
+        "hazard_ratio": 1.6177,
+        "ci_lower_95": 1.4597,
+        "ci_upper_95": 1.7928,
+        "p_value": 4.6245173132152e-20
+      },
+      {
+        "feature": "OnlineSecurity_Yes",
+        "label": "OnlineSecurity: Yes",
+        "hazard_ratio": 0.6437,
+        "ci_lower_95": 0.5755,
+        "ci_upper_95": 0.72,
+        "p_value": 1.3226563581043934e-14
+      },
+      {
+        "feature": "OnlineBackup_Yes",
+        "label": "OnlineBackup: Yes",
+        "hazard_ratio": 0.6512,
+        "ci_lower_95": 0.5887,
+        "ci_upper_95": 0.7204,
+        "p_value": 7.940378333359198e-17
+      },
+      {
+        "feature": "Partner_Yes",
+        "label": "Partner: Yes",
+        "hazard_ratio": 0.6701,
+        "ci_lower_95": 0.6102,
+        "ci_upper_95": 0.7358,
+        "p_value": 4.98600520922221e-17
+      },
+      {
+        "feature": "InternetService_Fiber optic",
+        "label": "InternetService: Fiber optic",
+        "hazard_ratio": 1.4444,
+        "ci_lower_95": 1.2844,
+        "ci_upper_95": 1.6244,
+        "p_value": 8.386758280230857e-10
+      },
+      {
+        "feature": "MultipleLines_Yes",
+        "label": "MultipleLines: Yes",
+        "hazard_ratio": 0.7258,
+        "ci_lower_95": 0.6597,
+        "ci_upper_95": 0.7986,
+        "p_value": 4.869607756671271e-11
+      },
+      {
+        "feature": "TechSupport_Yes",
+        "label": "TechSupport: Yes",
+        "hazard_ratio": 0.7269,
+        "ci_lower_95": 0.6489,
+        "ci_upper_95": 0.8142,
+        "p_value": 3.588006997601578e-08
+      },
+      {
+        "feature": "PaymentMethod_Mailed check",
+        "label": "PaymentMethod: Mailed check",
+        "hazard_ratio": 1.3121,
+        "ci_lower_95": 1.1537,
+        "ci_upper_95": 1.4923,
+        "p_value": 3.513935815068345e-05
+      },
+      {
+        "feature": "DeviceProtection_Yes",
+        "label": "DeviceProtection: Yes",
+        "hazard_ratio": 0.7865,
+        "ci_lower_95": 0.7094,
+        "ci_upper_95": 0.872,
+        "p_value": 5.087645882543092e-06
+      }
+    ]
+  },
+  "business_ltv": {
+    "model_used": "weibull_aft",
+    "horizon_months": 60.0,
+    "mean_test_expected_ltv_60m": 2695.7,
+    "retention_tiers": [
+      {
+        "tier": "High Risk / High LTV",
+        "customers": 103,
+        "pct_of_base": 7.3,
+        "mean_monthly_charges": 81.41,
+        "mean_12m_churn_risk": 42.1,
+        "mean_expected_ltv_60m": 1647.33,
+        "total_expected_ltv_60m": 169675.19,
+        "recommended_action": "Priority 1: Proactive Retention Offer / Dedicated Outreach"
+      },
+      {
+        "tier": "High Risk / Low LTV",
+        "customers": 102,
+        "pct_of_base": 7.2,
+        "mean_monthly_charges": 62.88,
+        "mean_12m_churn_risk": 50.4,
+        "mean_expected_ltv_60m": 1007.73,
+        "total_expected_ltv_60m": 102788.42,
+        "recommended_action": "Priority 2: Automated Low-Cost Email / Self-Serve Nudge"
+      },
+      {
+        "tier": "Loyal",
+        "customers": 1204,
+        "pct_of_base": 85.5,
+        "mean_monthly_charges": 62.71,
+        "mean_12m_churn_risk": 10.6,
+        "mean_expected_ltv_60m": 2928.39,
+        "total_expected_ltv_60m": 3525777.13,
+        "recommended_action": "Priority 3: No Discount Needed (Upsell / Referral Target)"
+      }
+    ],
+    "contrasting_profiles": [
+      {
+        "profile": "Profile A (High Risk)",
+        "contract": "Month-to-month",
+        "internet_service": "Fiber optic",
+        "monthly_charges": 70.25,
+        "churn_risk_12m": 0.6411,
+        "expected_ltv_60m": 810.12,
+        "retention_tier": "High Risk / Low LTV"
+      },
+      {
+        "profile": "Profile B (Elevated Risk)",
+        "contract": "Month-to-month",
+        "internet_service": "DSL",
+        "monthly_charges": 29.9,
+        "churn_risk_12m": 0.2385,
+        "expected_ltv_60m": 964.41,
+        "retention_tier": "Loyal"
+      },
+      {
+        "profile": "Profile C (Moderate)",
+        "contract": "One year",
+        "internet_service": "No",
+        "monthly_charges": 19.55,
+        "churn_risk_12m": 0.0608,
+        "expected_ltv_60m": 1001.64,
+        "retention_tier": "Loyal"
+      },
+      {
+        "profile": "Profile D (Loyal)",
+        "contract": "Two year",
+        "internet_service": "DSL",
+        "monthly_charges": 92.45,
+        "churn_risk_12m": 0.0036,
+        "expected_ltv_60m": 5495.19,
+        "retention_tier": "Loyal"
+      }
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+# Environment & secrets
+.env
+.env.local
+
+# Python artifacts
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+
+# Test & linter caches
+.pytest_cache/
+.ruff_cache/
+.coverage
+
+# Raw downloaded data (re-fetched automatically via src/data.py)
+data/raw/
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
